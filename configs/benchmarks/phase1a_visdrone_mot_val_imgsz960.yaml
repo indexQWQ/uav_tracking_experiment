@@ -1,0 +1,42 @@
+name: "phase1a_visdrone_mot_val_imgsz960"
+
+# Formal Phase 1A comparison: one fixed person detector configuration across all trackers.
+# uav0000268_05773 is excluded from the current Person acceptance set by user decision.
+# Its source, configs, and historical outputs remain available but are not aggregated here.
+sequences:
+  - name: "uav0000086_00000"
+    experiment_config: "configs/experiments/visdrone_mot_val_uav0000086_00000_person.yaml"
+    ground_truth: "data/input/VisDrone2019-MOT-val (1)/VisDrone2019-MOT-val/annotations/uav0000086_00000_v.txt"
+    frame_count: 464
+  - name: "uav0000117_02622"
+    experiment_config: "configs/experiments/visdrone_mot_val_uav0000117_02622_person.yaml"
+    ground_truth: "data/input/VisDrone2019-MOT-val (1)/VisDrone2019-MOT-val/annotations/uav0000117_02622_v.txt"
+    frame_count: 349
+  - name: "uav0000137_00458"
+    experiment_config: "configs/experiments/visdrone_mot_val_uav0000137_00458_person.yaml"
+    ground_truth: "data/input/VisDrone2019-MOT-val (1)/VisDrone2019-MOT-val/annotations/uav0000137_00458_v.txt"
+    frame_count: 233
+  - name: "uav0000182_00000"
+    experiment_config: "configs/experiments/visdrone_mot_val_uav0000182_00000_person.yaml"
+    ground_truth: "data/input/VisDrone2019-MOT-val (1)/VisDrone2019-MOT-val/annotations/uav0000182_00000_v.txt"
+    frame_count: 363
+  - name: "uav0000305_00000"
+    experiment_config: "configs/experiments/visdrone_mot_val_uav0000305_00000_person.yaml"
+    ground_truth: "data/input/VisDrone2019-MOT-val (1)/VisDrone2019-MOT-val/annotations/uav0000305_00000_v.txt"
+    frame_count: 184
+  - name: "uav0000339_00001"
+    experiment_config: "configs/experiments/visdrone_mot_val_uav0000339_00001_person.yaml"
+    ground_truth: "data/input/VisDrone2019-MOT-val (1)/VisDrone2019-MOT-val/annotations/uav0000339_00001_v.txt"
+    frame_count: 275
+
+trackers:
+  - "configs/trackers/bytetrack.yaml"
+  - "configs/trackers/botsort.yaml"
+  - "configs/trackers/botsort_reid.yaml"
+  - "configs/trackers/deepocsort.yaml"
+  - "configs/trackers/deepocsort_reid.yaml"
+  - "configs/trackers/tracktrack.yaml"
+  - "configs/trackers/tracktrack_reid.yaml"
+
+iou_threshold: 0.5
+ignore_overlap_threshold: 0.5

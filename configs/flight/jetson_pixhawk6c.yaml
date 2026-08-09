@@ -1,0 +1,55 @@
+# The local mavlink-router TCP path below is VERIFIED in docs/CURRENT_STATUS.md.
+# Only mavlink-router owns the verified TELEM2 UART described by HARDWARE.md.
+# Loading this file never opens either the TCP connection or the UART device.
+connection:
+  # "device" is the pymavlink connection string retained for schema compatibility.
+  device: tcp:127.0.0.1:5760
+  # Retained for the current schema/call signature. TCP has no physical baud;
+  # the same value documents the verified router UART baud.
+  baud: 921600
+  system_id: 1
+  component_id: 1
+  # PROPOSED software value; not a flight-verified safety threshold.
+  heartbeat_timeout_s: 3.0
+
+# Single source of truth for values rendered into
+# /etc/mavlink-router/main.conf by scripts/configure_mavlink_router.py.
+router:
+  # The router is the only process allowed to open this device.
+  uart_device: /dev/ttyTHS1
+  # Change this when the Windows computer running QGC gets a new IPv4 address.
+  qgroundcontrol_address: 192.168.3.25
+  qgroundcontrol_port: 14550
+  flow_control: false
+
+# External network identity used for Windows -> Jetson SSH commands. It is not
+# rendered into main.conf and does not affect the local Flight TCP connection.
+deployment:
+  ssh_address: 192.168.3.67
+  ssh_user: jetson
+
+offboard:
+  # PROPOSED software values. PX4 requires >2 Hz and >1 s pre-stream.
+  send_rate_hz: 20.0
+  prestream_s: 1.5
+  command_timeout_s: 0.5
+  # SELECTED SOFTWARE POLICY: normal planned exit holds position. The
+  # controller refuses this transition until the required estimator state is
+  # valid and fresh; this is separate from PX4 Offboard-loss failsafe policy.
+  exit_mode: POSCTL
+
+estimator:
+  # SELECTED SOFTWARE POLICY: a 2026-08-08 read-only hardware sample measured
+  # ESTIMATOR_STATUS at about 1 Hz (max interval 1.0024 s). This threshold
+  # tolerates normal jitter while rejecting telemetry that misses roughly two
+  # consecutive updates. Axis-specific estimator validity is still required.
+  max_status_age_s: 2.5
+
+limits:
+  # SELECTED SOFTWARE POLICY: conservative first-flight application limits.
+  # These do not modify PX4's internal MPC_* maximums.
+  max_forward_m_s: 0.5
+  max_right_m_s: 0.5
+  max_up_m_s: 0.3
+  max_down_m_s: 0.3
+  max_yaw_rate_rad_s: 0.5

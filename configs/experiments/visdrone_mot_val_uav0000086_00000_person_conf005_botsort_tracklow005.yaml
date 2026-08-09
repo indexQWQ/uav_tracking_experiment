@@ -1,0 +1,29 @@
+source: "data/input/VisDrone2019-MOT-val (1)/VisDrone2019-MOT-val/sequences/uav0000086_00000_v"
+# Diagnostic pairing: detector conf=0.05 and BoT-SORT second-stage low threshold=0.05.
+source_fps: 30.0
+model: "models/visdrone_person.pt"
+
+inference:
+  classes: [0]
+  imgsz: 960
+  conf: 0.05
+  iou: 0.7
+  max_det: 1000
+  device: "auto"
+  half: true
+  vid_stride: 1
+
+runtime:
+  warmup_frames: 10
+  trajectory_length: 30
+  save_video: true
+  save_csv: true
+
+trackers:
+  - "configs/trackers/bytetrack.yaml"
+  - "configs/trackers/botsort_tracklow005_diagnostic.yaml"
+  - "configs/trackers/botsort_reid.yaml"
+  - "configs/trackers/deepocsort.yaml"
+  - "configs/trackers/deepocsort_reid.yaml"
+  - "configs/trackers/tracktrack.yaml"
+  - "configs/trackers/tracktrack_reid.yaml"

@@ -1,0 +1,29 @@
+source: "data/input/VisDrone2019-MOT-val (1)/VisDrone2019-MOT-val/sequences/uav0000268_05773_v"
+# The JPG sequence has no embedded timestamps; 30 FPS is an explicit playback convention.
+source_fps: 30.0
+model: "models/visdrone_person.pt"
+
+inference:
+  classes: [0]
+  imgsz: 960
+  conf: 0.1
+  iou: 0.7
+  max_det: 1000
+  device: "auto"
+  half: true
+  vid_stride: 1
+
+runtime:
+  warmup_frames: 10
+  trajectory_length: 30
+  save_video: true
+  save_csv: true
+
+trackers:
+  - "configs/trackers/bytetrack.yaml"
+  - "configs/trackers/botsort.yaml"
+  - "configs/trackers/botsort_reid.yaml"
+  - "configs/trackers/deepocsort.yaml"
+  - "configs/trackers/deepocsort_reid.yaml"
+  - "configs/trackers/tracktrack.yaml"
+  - "configs/trackers/tracktrack_reid.yaml"

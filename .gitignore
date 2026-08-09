@@ -1,0 +1,23 @@
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+
+# Local secrets
+.env
+.env.*
+!.env.example
+
+# Local datasets
+data/input/
+
+# Generated outputs and temporary files
+outputs/*
+!outputs/.gitkeep
+tmp/
+*.log
